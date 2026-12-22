@@ -1,0 +1,21 @@
+name: Rename trial file
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-trial.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename omaretna-trial.html to index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv -f omaretna-trial.html index.html
+          rm .github/workflows/rename-trial.yml
+          git add -A
+          git commit -m "Rename omaretna-trial.html to index.html"
+          git push
